@@ -1,0 +1,7 @@
+<h2><%=@post.title%></h2>
+<p><%=@post.body%></p>
+<%if user_signed_in?%>
+  <p>Post by :<%=@post.user.email%></p>
+<%end%>
+<%=link_to  "All posts",posts_path%>
+<%=link_to  "Edit posts",edit_post_path%>

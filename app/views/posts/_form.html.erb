@@ -1,0 +1,17 @@
+
+
+<%=form_with model: post do |form|%>
+  <%if !post.errors.empty?%>
+    <h2><%=pluralize(@post.errors.count,"error")%> errors found.</h2>
+    <ul>
+      <%post.errors.each do |error|%>
+        <li><%=error.full_message%></li>
+      <%end%>
+    </ul>
+  <%end%>
+  <%=form.label :title,"Title"%>
+  <%=form.text_field :title%><br>
+  <%=form.label :body,"Body"%>
+  <%=form.text_area :body%><br>
+  <%=form.submit "Submit"%>
+<%end%>
